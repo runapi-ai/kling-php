@@ -10,7 +10,10 @@ use RunApi\Kling\Resources\AiAvatar;
 use RunApi\Kling\Resources\EditVideo;
 use RunApi\Kling\Resources\ExtendVideo;
 use RunApi\Kling\Resources\ImageToVideo;
+use RunApi\Kling\Resources\KeyframeToVideo;
 use RunApi\Kling\Resources\MotionControl;
+use RunApi\Kling\Resources\ReferenceToVideo;
+use RunApi\Kling\Resources\TextToImage;
 use RunApi\Kling\Resources\TextToVideo;
 
 /**
@@ -24,6 +27,7 @@ final class KlingClient extends BaseClient
      * Text to video operations.
      */
     public readonly TextToVideo $textToVideo;
+    public readonly TextToImage $textToImage;
     /**
      * Image to video operations.
      */
@@ -39,6 +43,8 @@ final class KlingClient extends BaseClient
     /** Source-video editing operations. */
     public readonly EditVideo $editVideo;
     public readonly ExtendVideo $extendVideo;
+    public readonly KeyframeToVideo $keyframeToVideo;
+    public readonly ReferenceToVideo $referenceToVideo;
 
     /**
      * Create a Kling client with optional API key, base URL, and transport overrides.
@@ -46,11 +52,14 @@ final class KlingClient extends BaseClient
     public function __construct(ClientOptions $options = new ClientOptions())
     {
         parent::__construct($options);
+        $this->textToImage = new TextToImage($this->http);
         $this->textToVideo = new TextToVideo($this->http);
         $this->imageToVideo = new ImageToVideo($this->http);
         $this->aiAvatar = new AiAvatar($this->http);
         $this->motionControl = new MotionControl($this->http);
         $this->extendVideo = new ExtendVideo($this->http);
         $this->editVideo = new EditVideo($this->http);
+        $this->keyframeToVideo = new KeyframeToVideo($this->http);
+        $this->referenceToVideo = new ReferenceToVideo($this->http);
     }
 }

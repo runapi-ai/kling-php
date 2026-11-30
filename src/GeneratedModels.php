@@ -29,6 +29,12 @@ final class GeneratedModels
     public const AVATAR_KLING_AI_AVATAR_STANDARD = 'kling-ai-avatar-standard';
     public const MOTION_CONTROL_KLING_3_0 = 'kling-3.0';
     public const MOTION_CONTROL_KLING_V2_6 = 'kling-v2.6';
+    public const KEYFRAME_TO_VIDEO_KLING_V4_FLASH_KEYFRAME_TO_VIDEO = 'kling-v4-flash-keyframe-to-video';
+    public const KEYFRAME_TO_VIDEO_KLING_V4_KEYFRAME_TO_VIDEO = 'kling-v4-keyframe-to-video';
+    public const REFERENCE_TO_VIDEO_KLING_V4_FLASH_REFERENCE_TO_VIDEO = 'kling-v4-flash-reference-to-video';
+    public const REFERENCE_TO_VIDEO_KLING_V4_REFERENCE_TO_VIDEO = 'kling-v4-reference-to-video';
+    public const TEXT_TO_IMAGE_KLING_V4_IMAGE = 'kling-v4-image';
+    public const TEXT_TO_IMAGE_KLING_V4_LONG_IMAGE = 'kling-v4-long-image';
 
     private function __construct()
     {

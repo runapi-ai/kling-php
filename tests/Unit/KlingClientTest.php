@@ -120,6 +120,25 @@ final class KlingClientTest extends TestCase
             'prompt' => 'A serene forest'], new RequestOptions(pollIntervalSeconds: 0.0));
     }
 
+    public function testV4ResourcesRunReturnsCompletedVideo(): void
+    {
+        foreach (['keyframeToVideo' => 'keyframe_to_video', 'referenceToVideo' => 'reference_to_video'] as $property => $action) {
+            $transport = new QueueHttpClient([
+                new Response(200, ['Content-Type' => 'application/json'], '{"id":"task_v4"}'),
+                new Response(200, ['Content-Type' => 'application/json'], '{"id":"task_v4","status":"completed","videos":[{"url":"https://file.runapi.ai/video.mp4"}]}')]);
+            $client = $this->client($transport);
+
+            $response = $client->{$property}->run([
+                'model' => 'kling-v4-' . str_replace('_', '-', $action),
+                'prompt' => 'A serene forest'], new RequestOptions(pollIntervalSeconds: 0.0));
+
+            self::assertInstanceOf(CompletedTextToVideoResponse::class, $response);
+            self::assertSame('https://file.runapi.ai/video.mp4', $response->videos[0]->url);
+            self::assertSame('/api/v1/kling/' . $action, $transport->requests[0]->getUri()->getPath());
+            self::assertSame('/api/v1/kling/' . $action . '/task_v4', $transport->requests[1]->getUri()->getPath());
+        }
+    }
+
     public function testTextToVideoRunRaisesTaskTimeout(): void
     {
         $transport = new QueueHttpClient([

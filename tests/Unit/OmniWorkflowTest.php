@@ -15,6 +15,22 @@ use RunApi\Kling\Types;
 
 final class OmniWorkflowTest extends TestCase
 {
+    public function testImageSeriesReturnsOrderedImageObjects(): void
+    {
+        $transport = new QueueHttpClient([
+            new Response(200, ['Content-Type' => 'application/json'], '{"id":"images"}'),
+            new Response(200, ['Content-Type' => 'application/json'], '{"id":"images","status":"completed","images":[{"url":"https://file.runapi.ai/first.jpg"},{"url":"https://file.runapi.ai/second.png"}]}')]);
+        $client = $this->client($transport);
+        $result = $client->textToImage->run([
+            'model' => 'kling-v4-image', 'prompt' => '@Hero', 'mode' => 'series', 'output_count' => 2,
+            'elements' => [['name' => 'Hero', 'image_urls' => ['https://cdn.runapi.ai/public/samples/portrait.jpg', 'https://cdn.runapi.ai/public/samples/image-to-video.jpg']]],
+        ], new RequestOptions(pollIntervalSeconds: 0.0));
+        self::assertInstanceOf(\RunApi\Kling\Models\CompletedTextToImageResponse::class, $result);
+        self::assertSame(['https://file.runapi.ai/first.jpg', 'https://file.runapi.ai/second.png'], array_map(fn ($image) => $image->url, $result->images));
+        self::assertSame('/api/v1/kling/text_to_image', $transport->requests[0]->getUri()->getPath());
+        self::assertSame('/api/v1/kling/text_to_image/images', $transport->requests[1]->getUri()->getPath());
+    }
+
     public function testTextToVideoAcceptsReferenceImageModel(): void
     {
         $transport = new QueueHttpClient([

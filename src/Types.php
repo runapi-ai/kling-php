@@ -9,6 +9,15 @@ namespace RunApi\Kling;
  */
 final class Types
 {
+    public const MODEL_KLING_V4_IMAGE = GeneratedModels::TEXT_TO_IMAGE_KLING_V4_IMAGE;
+    public const MODEL_KLING_V4_LONG_IMAGE = GeneratedModels::TEXT_TO_IMAGE_KLING_V4_LONG_IMAGE;
+
+    /** @var list<string> */
+    public const TEXT_TO_IMAGE_MODELS = [
+        self::MODEL_KLING_V4_IMAGE,
+        self::MODEL_KLING_V4_LONG_IMAGE,
+    ];
+
     public const MODEL_O1 = GeneratedModels::TEXT_TO_VIDEO_KLING_O1;
     public const MODEL_KLING_30 = GeneratedModels::TEXT_TO_VIDEO_KLING_3_0;
     public const MODEL_V26 = GeneratedModels::TEXT_TO_VIDEO_KLING_V2_6;
